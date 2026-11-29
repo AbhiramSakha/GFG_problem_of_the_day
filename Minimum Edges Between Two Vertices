@@ -1,0 +1,25 @@
+
+from collections import deque
+
+class Solution:
+    def minEdges(self, adj: list[list[int]], u: int, v: int) -> int:
+        if u == v:
+            return 0
+
+        n = len(adj)
+        visited = [False] * n
+        q = deque([(u, 0)])
+        visited[u] = True
+
+        while q:
+            node, dist = q.popleft()
+
+            for nei in adj[node]:
+                if not visited[nei]:
+                    if nei == v:
+                        return dist + 1
+
+                    visited[nei] = True
+                    q.append((nei, dist + 1))
+
+        return -1
