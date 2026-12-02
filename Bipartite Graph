@@ -1,3 +1,4 @@
+
 class Solution:
     def isBipartite(self, adj: list[list[int]]) -> bool:
         n = len(adj)
