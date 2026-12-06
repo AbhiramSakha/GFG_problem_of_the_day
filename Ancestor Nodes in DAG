@@ -1,0 +1,23 @@
+class Solution:
+    def findAncestors(self, adj: list[list[int]]) -> list[list[int]]:
+        n = len(adj)
+        ans = [[] for _ in range(n)]
+
+        for u in range(n):
+            stack = adj[u][:]
+            visited = set()
+
+            while stack:
+                v = stack.pop()
+
+                if v in visited:
+                    continue
+
+                visited.add(v)
+                ans[v].append(u)
+
+                for nei in adj[v]:
+                    if nei not in visited:
+                        stack.append(nei)
+
+        return ans
