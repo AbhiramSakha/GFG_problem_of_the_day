@@ -1,0 +1,44 @@
+import heapq
+
+class Solution:
+    def findMinCycle(self, adj: list[list[list[int]]]) -> int:
+        n = len(adj)
+        edges = []
+
+        for u in range(n):
+            for v, w in adj[u]:
+                if u < v:
+                    edges.append((u, v, w))
+
+        ans = float('inf')
+
+        for src, dest, weight in edges:
+            dist = [float('inf')] * n
+            dist[src] = 0
+
+            pq = [(0, src)]
+
+            while pq:
+                d, u = heapq.heappop(pq)
+
+                if d > dist[u]:
+                    continue
+
+                if u == dest:
+                    break
+
+                for v, w in adj[u]:
+                    if (u == src and v == dest and w == weight) or \
+                       (u == dest and v == src and w == weight):
+                        continue
+
+                    nd = d + w
+
+                    if nd < dist[v]:
+                        dist[v] = nd
+                        heapq.heappush(pq, (nd, v))
+
+            if dist[dest] != float('inf'):
+                ans = min(ans, dist[dest] + weight)
+
+        return ans
