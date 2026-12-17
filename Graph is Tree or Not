@@ -1,0 +1,25 @@
+
+class Solution:
+    def isTree(self, V: int, edges: list[list[int]]) -> bool:
+        if len(edges) != V - 1:
+            return False
+
+        adj = [[] for _ in range(V)]
+
+        for u, v in edges:
+            adj[u].append(v)
+            adj[v].append(u)
+
+        visited = [False] * V
+        stack = [0]
+        visited[0] = True
+
+        while stack:
+            node = stack.pop()
+
+            for nei in adj[node]:
+                if not visited[nei]:
+                    visited[nei] = True
+                    stack.append(nei)
+
+        return all(visited)
