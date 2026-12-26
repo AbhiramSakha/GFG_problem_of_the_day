@@ -1,0 +1,63 @@
+
+class Solution:
+    def minDeques(self, arr: list[int]) -> int:
+        n = len(arr)
+        vals = sorted(arr)
+        rank = {v: i for i, v in enumerate(vals)}
+
+        bit = [0] * (n + 1)
+
+        def update(i):
+            i += 1
+            while i <= n:
+                bit[i] += 1
+                i += i & -i
+
+        def query(i):
+            s = 0
+            while i > 0:
+                s += bit[i]
+                i -= i & -i
+            return s
+
+        def kth(k):
+            idx = 0
+            step = 1 << (n.bit_length() - 1)
+
+            while step:
+                nxt = idx + step
+                if nxt <= n and bit[nxt] < k:
+                    idx = nxt
+                    k -= bit[nxt]
+                step >>= 1
+
+            return idx
+
+        intervals = []
+        seen = 0
+
+        for x in arr:
+            r = rank[x]
+
+            less = query(r)
+            upto = query(r + 1)
+
+            if less > 0 and upto < seen:
+                left = kth(less) + 1
+                right = kth(upto + 1)
+                intervals.append((right, left))
+
+            update(r)
+            seen += 1
+
+        intervals.sort()
+
+        cuts = 0
+        last = 0
+
+        for right, left in intervals:
+            if last < left:
+                cuts += 1
+                last = right
+
+        return cuts + 1
