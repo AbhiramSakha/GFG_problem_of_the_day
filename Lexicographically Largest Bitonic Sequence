@@ -1,0 +1,19 @@
+class Solution:
+    def bitonicArray(self, n: int, l: int, r: int) -> list[int]:
+        d = r - l
+
+        a = max(1, n - 1 - d)
+        b = n - 1 - a
+
+        if a > d or b < 1:
+            return [-1]
+
+        ans = []
+
+        for i in range(a, -1, -1):
+            ans.append(r - i)
+
+        for i in range(1, b + 1):
+            ans.append(r - i)
+
+        return ans
