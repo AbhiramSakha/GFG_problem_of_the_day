@@ -1,0 +1,20 @@
+class Solution:
+    def subarrayRanges(self, arr: list[int]) -> int:
+        n = len(arr)
+
+        def calculate(maximum):
+            stack = []
+            total = 0
+
+            for i in range(n + 1):
+                while stack and (i == n or (arr[stack[-1]] <= arr[i] if maximum else arr[stack[-1]] >= arr[i])):
+                    j = stack.pop()
+                    left = stack[-1] if stack else -1
+                    right = i
+                    total += arr[j] * (j - left) * (right - j)
+
+                stack.append(i)
+
+            return total
+
+        return calculate(True) - calculate(False)
