@@ -1,0 +1,16 @@
+class Solution:
+    def countSubarrays(self, arr: list[int], l: int, r: int) -> int:
+        def count(k):
+            total = 0
+            length = 0
+
+            for x in arr:
+                if x <= k:
+                    length += 1
+                else:
+                    length = 0
+                total += length
+
+            return total
+
+        return count(r) - count(l - 1)
